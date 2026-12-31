@@ -1,15 +1,21 @@
-# To'y taklifnomasi (namuna)
+# To'y taklifnomasi yaratish sayti
 
-Bitta index.html fayl. Har bir buyurtmachi uchun faqat fayl boshidagi CONFIG qismini o'zgartirasiz:
-kuyov, kelin, sana va vaqt, ota-onalar, matn, dastur, to'yxona nomi va manzili, xarita havolasi, telefon, Telegram username, musiqa fayli.
+Har kim kirib o'z taklifnomasini yaratadi va havolani mehmonlarga yuboradi.
 
-Har bir mehmonga alohida havola: oxiriga ?mehmon=Ism qo'shasiz, masalan
-  .../toy/?mehmon=Aziz%20aka
-Ochilganda "Hurmatli Aziz aka" deb chiqadi.
+## Imkoniyatlar
+- Marosim turi: to'y, nikoh to'yi, fotiha to'yi, unashtiruv.
+- Ismlar, sana va vaqt, to'yxona, manzil, xarita havolasi (Yandex, Google, 2GIS), telefon, javob keladigan Telegram.
+- Taklif matni, ota-onalar ismi, to'y dasturi (8 qatorgacha).
+- 6 ta tayyor dizayn: Oltin bog', Tungi osmon, Atirgul, Zumrad naqsh, Samarqand, Oq minimal. Hammasi SVG bilan chizilgan, tashqi rasm yo'q.
+- Galereyadan o'z rasmini qo'yish (telefonda kichraytiriladi).
+- Harakatli effektlar: gul barglari, oltin uchqunlar, yulduzlar, qor.
+- O'ng tomonda jonli ko'rinish (telefon ekranida).
+- Ulashish: havola, Telegram, WhatsApp, QR kod, QR kodli taklifnoma rasmi (1080x1350), har mehmonga ismi bilan havola.
+- Mehmon sahifasi: ochiladigan konvert, ism bilan murojaat, sanoq, dastur, xarita, kalendarga qo'shish, Telegram orqali javob.
+- Pastda "O'z taklifnomangizni bepul yarating" tugmasi va muallif @Dilmurodbekoke.
 
-Bor narsalar: ochiladigan konvert, gul barglari, to'ygacha sanoq, to'y dasturi, Yandex xarita tugmasi,
-qo'ng'iroq, kalendarga qo'shish (.ics, bir kun oldin eslatadi), Telegram orqali kelish-kelmaslik javobi,
-ixtiyoriy musiqa, pastda "yasagan: @Dilmurodbekoke" reklama yozuvi.
+## Ikki xil ishlash
+1. **GitHub Pages (serversiz):** ma'lumot havolaning ichiga siqib yoziladi (~400 belgi). Rasm havolaga sig'maydi, shuning uchun mehmon tanlangan tayyor dizaynni ko'radi; rasm esa QR kodli taklifnoma rasmiga qo'shiladi.
+2. **server.py bilan (VPS):** `python3 server.py --port 8090`. Havola qisqa bo'ladi (`/t/ab12cd34`) va yuklangan rasm mehmonlarga ham ko'rinadi. Muallif o'zgartirsa, havola o'zgarmaydi. Ma'lumotlar `taklifnomalar.db`, rasmlar `rasmlar/` papkasida.
 
-GitHub Pages'ga qo'yish: repoda yangi papka (masalan toy/) ochib, index.html'ni yuklaysiz.
-Musiqani o'zingiz yoki buyurtmachi beradi (mualliflik huquqi bo'lgan qo'shiqlardan ehtiyot bo'ling).
+Fayllar: index.html, app.js, art.js, style.css, qrcode.js (MIT, Kazuhiko Arase), server.py.
